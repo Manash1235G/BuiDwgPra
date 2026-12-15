@@ -1,0 +1,226 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Building drawing practice notes</title>
+<meta name="claude:search" content="Interactive civil engineering building drawing notes by Er. Bhola Sankar Soren. Readers change sizes to redraw plans, elevations, sections and isometric views, footings, brick bonds, doors, stairs and roof trusses, check byelaw minimums and take a quiz.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: field-book header, chapter strip, one lecture per view: notes then instrument panel */
+:root{--bg:#edf1f7;--panel:#fff;--ink:#122140;--mute:#52607c;--line:#c6d2e6;--green:#1b4fa0;--red:#c0392b;--blue:#217a5b;--soft:#e1e9f6;--on:#fff;
+--head:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Source Sans 3',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1730;--panel:#10203f;--ink:#e6eefc;--mute:#9fb1d4;--line:#2a4070;--green:#8fbcff;--red:#ff8c7a;--blue:#62d0a6;--soft:#182d55;--on:#07122a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1730;--panel:#10203f;--ink:#e6eefc;--mute:#9fb1d4;--line:#2a4070;--green:#8fbcff;--red:#ff8c7a;--blue:#62d0a6;--soft:#182d55;--on:#07122a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 14px}
+h1{font:700 clamp(36px,7vw,62px)/1 var(--head);margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--mute)}
+.by{font-weight:700;color:var(--ink)}
+.rod{height:10px;background:repeating-linear-gradient(90deg,var(--green) 0 2px,transparent 2px 10px);border:1px solid var(--line);margin-top:16px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:5px 12px;border:1px solid var(--line);background:var(--panel);font:600 17px var(--head);border-radius:3px}
+nav a[aria-current]{background:var(--green);border-color:var(--green);color:var(--on)}
+main{padding-block:22px}
+section{display:none}section.on{display:block}
+h2{font:700 36px/1.1 var(--head);margin:0 0 6px}
+h3{font:700 23px var(--head);margin:22px 0 6px;color:var(--green)}
+p,ul,ol{max-width:70ch;margin:8px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin-top:16px;align-items:start}
+.two>*{min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.panel h3{margin-top:0}
+.f{font:600 14.5px/1.9 var(--mono);background:var(--soft);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:10px 0}
+.tip{border:1px dashed var(--red);border-radius:4px;padding:10px 12px;margin-top:14px}
+.tip b{color:var(--red)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+label{font-size:14px;color:var(--mute);display:block}
+label output{font:600 14px var(--mono);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=number],input[type=text],select{width:100%;font:15px var(--mono);padding:5px 6px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:3px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--soft);border-radius:4px;padding:6px 10px;font-size:13px;color:var(--mute)}
+.out b{display:block;font:600 17px var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:14px var(--mono);font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:right;white-space:nowrap}
+th{font:700 15px var(--head);background:var(--soft)}
+td input[type=number]{width:74px;border:0;padding:2px}
+svg{width:100%;height:auto;display:block;background:var(--panel)}
+svg text{font:12px var(--mono);fill:var(--ink)}
+button{font:600 16px var(--head);padding:6px 14px;border:1px solid var(--green);background:var(--panel);color:var(--green);border-radius:3px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.q{margin-bottom:16px}.q button{display:block;width:100%;text-align:left;margin-top:6px;font:400 16px var(--body);color:var(--ink);border-color:var(--line)}
+.q button.ok{border:2px solid var(--green);background:var(--soft)}.q button.no{border:2px solid var(--red)}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--mute);font-size:15px}
+body{background-image:linear-gradient(var(--soft) 1px,transparent 1px),linear-gradient(90deg,var(--soft) 1px,transparent 1px);background-size:24px 24px}
+</style><header class="wrap">
+<h1>Building Drawing Practice</h1>
+<p>Interactive lecture notes for civil engineering. Change a dimension and the drawings redraw themselves.</p>
+<p class="by">© 2026 Er. Bhola Sankar Soren. All rights reserved.</p>
+<div class="rod" aria-hidden="true"></div>
+</header>
+<nav aria-label="Chapters"><div class="wrap" id="nav"></div></nav>
+<main class="wrap">
+<section id="basics" data-t="1 Drawing basics"><h2>Sheets, scales and lines</h2><p>Good morning, class. A building drawing is the engineer’s language. It must be read the same way by the designer, the contractor and the mason.</p><div class="two"><div class="panel"><h3>Drawing sheet sizes (mm)</h3><div class="ctl"><label>Sheet<select id="sheet"><option value="1">A1</option><option value="0">A0</option><option value="2">A2</option><option value="3">A3</option><option value="4">A4</option></select></label></div><svg id="s_sheet" viewBox="0 0 520 300" role="img" aria-label="ISO A series sheets"></svg><div class="out" id="r_sheet"></div></div><div class="panel"><h3>Scale converter</h3><div class="ctl"><label>Actual length (m)<input type="number" id="act" value="4.5" step="any"></label><label>Scale 1 :<select id="scl"><option value="100">100</option><option value="50">50</option><option value="20">20</option><option value="10">10</option><option value="200">200</option><option value="500">500</option><option value="1000">1000</option></select></label></div><div class="out" id="r_scale"></div><p>Common use: site plan 1:200 to 1:500, plans and sections 1:100 or 1:50, details 1:20 or 1:10.</p></div></div><div class="panel"><h3>Types of lines</h3><svg id="s_lines" viewBox="0 0 520 250" role="img" aria-label="Line types used in drawings"></svg></div></section>
+<section id="symbols" data-t="2 Symbols"><h2>Material and fixture symbols</h2><p>Sections are hatched to show materials, and fittings are drawn as standard symbols. Conventions are given in IS 962 and SP 46; follow your office or college key where it differs.</p><div class="panel"><h3>Materials in section</h3><svg id="s_mat" viewBox="0 0 520 200" role="img" aria-label="Material hatching symbols"></svg></div><div class="panel"><h3>Fittings and services on plan</h3><svg id="s_fix" viewBox="0 0 520 220" role="img" aria-label="Plan symbols"></svg></div></section>
+<section id="plan" data-t="3 Planning"><h2>Principles of planning and orientation</h2><ul><li><b>Aspect:</b> placing rooms to receive sun and breeze.</li><li><b>Prospect:</b> views from openings.</li><li><b>Privacy:</b> screening bedrooms and toilets.</li><li><b>Grouping:</b> related rooms together, such as kitchen and dining.</li><li><b>Roominess, circulation and furniture:</b> usable space with short, clear passages.</li><li><b>Flexibility, sanitation and economy.</b></li></ul><div class="panel"><h3>Sun path and orientation (India, northern hemisphere)</h3><div class="ctl"><label>Rotate building (°) = <output id="o_rot"></output><input type="range" id="rot" min="0" max="315" step="45" value="0"></label><label>Time of day (hour) = <output id="o_hr"></output><input type="range" id="hr" min="6" max="18" step="1" value="9"></label></div><svg id="s_sun" viewBox="0 0 520 320" role="img" aria-label="Sun position around a building"></svg><p id="sunmsg"></p></div><div class="tip"><b>Rule of thumb.</b> In most of India, long faces towards north and south reduce heat gain. A kitchen gets morning sun on the east. Local climate and wind direction come first.</div></section>
+<section id="byelaw" data-t="4 Bye-laws"><h2>Building bye-laws and space standards</h2><p>Bye-laws fix how much you may build and the smallest space a person may be given. The National Building Code of India (NBC) is the model; <b>your local development authority’s rules govern</b>.</p><div class="f">Ground coverage = plinth area / plot area × 100
+FAR (FSI) = total floor area of all floors / plot area</div><div class="panel"><h3>Plot calculator</h3><div class="ctl"><label>Plot width (m) = <output id="o_pw"></output><input type="range" id="pw" min="6" max="30" step="1" value="12"></label><label>Plot depth (m) = <output id="o_pd"></output><input type="range" id="pd" min="9" max="40" step="1" value="18"></label><label>Front setback (m) = <output id="o_sf"></output><input type="range" id="sf" min="0" max="6" step="0.5" value="3"></label><label>Rear setback (m) = <output id="o_sr"></output><input type="range" id="sr" min="0" max="6" step="0.5" value="2"></label><label>Each side setback (m) = <output id="o_ss"></output><input type="range" id="ss" min="0" max="4" step="0.5" value="1.5"></label><label>Number of floors = <output id="o_nf"></output><input type="range" id="nf" min="1" max="6" step="1" value="2"></label><label>Permitted FAR (from local rules)<input type="number" id="far" value="1.75" step="any"></label></div><svg id="s_plot" viewBox="0 0 520 320" role="img" aria-label="Plot with setbacks"></svg><div class="out" id="r_plot"></div></div><div class="panel"><h3>Minimum sizes (dwellings above 50 m²)</h3><div class="scroll"><table><tr><th>Space</th><th>Area m²</th><th>Width m</th><th>Height m</th></tr><tr><td>Habitable room</td><td>9.5</td><td>2.4</td><td>2.75</td></tr><tr><td>Kitchen</td><td>4.5</td><td>1.8</td><td>2.75</td></tr><tr><td>Bathroom</td><td>1.8</td><td>1.2</td><td>2.2</td></tr><tr><td>WC</td><td>1.2</td><td>0.9</td><td>2.2</td></tr><tr><td>Bath and WC</td><td>2.8</td><td>1.2</td><td>2.2</td></tr></table></div><p>Plinth at least 450 mm above surrounding ground. Figures are from a secondary summary of the code; confirm against NBC 2016 or your local bye-laws before design work.</p></div></section>
+<section id="house" data-t="5 Plan, elevation, section"><h2>Plan, elevation, section and isometric view</h2><p>A <b>plan</b> is a horizontal cut, usually just above sill level. An <b>elevation</b> is the outside face. A <b>section</b> is a vertical cut that shows construction from foundation to parapet. Change the sizes and all four drawings redraw together.</p><div class="panel"><h3>Two room building generator</h3><div class="ctl"><label>Overall length (m) = <output id="o_hl"></output><input type="range" id="hl" min="5" max="12" step="0.5" value="8"></label><label>Overall width (m) = <output id="o_hw"></output><input type="range" id="hw" min="3" max="7" step="0.5" value="4.5"></label><label>Wall thickness (mm) = <output id="o_wt"></output><input type="range" id="wt" min="115" max="345" step="115" value="230"></label><label>Partition position (%) = <output id="o_sp"></output><input type="range" id="sp" min="35" max="65" step="5" value="50"></label><label>Floor to ceiling (m) = <output id="o_ht"></output><input type="range" id="ht" min="2.4" max="3.6" step="0.1" value="3"></label><label>Plinth height (mm) = <output id="o_pl"></output><input type="range" id="pl" min="300" max="900" step="50" value="450"></label><label>Door width (m) = <output id="o_dw"></output><input type="range" id="dw" min="0.8" max="1.2" step="0.1" value="1"></label><label>Window width (m) = <output id="o_ww"></output><input type="range" id="ww" min="0.6" max="1.8" step="0.1" value="1.2"></label></div><div class="out" id="r_house"></div></div><div class="two"><div class="panel"><h3>Plan</h3><svg id="s_plan" viewBox="0 0 520 360" role="img" aria-label="Floor plan"></svg></div><div class="panel"><h3>Front elevation</h3><svg id="s_elev" viewBox="0 0 520 360" role="img" aria-label="Front elevation"></svg></div><div class="panel"><h3>Section A–A</h3><svg id="s_sec" viewBox="0 0 520 360" role="img" aria-label="Cross section"></svg></div><div class="panel"><h3>Isometric view</h3><svg id="s_iso" viewBox="0 0 520 360" role="img" aria-label="Isometric view"></svg></div></div></section>
+<section id="found" data-t="6 Foundation"><h2>Foundation and wall details</h2><p>A stepped or strip footing spreads the wall load over enough soil. Draw from the bottom up: PCC bed, footing steps, plinth wall, damp proof course, superstructure.</p><div class="f">Width of footing B = load per metre / safe bearing capacity
+Rankine depth  D = (p/w) [(1 − sin φ)/(1 + sin φ)]²</div><div class="panel"><h3>Strip footing section</h3><div class="ctl"><label>Wall load (kN/m) = <output id="o_load"></output><input type="range" id="load" min="20" max="250" step="5" value="100"></label><label>Safe bearing capacity (kN/m²) = <output id="o_sbc"></output><input type="range" id="sbc" min="50" max="400" step="10" value="150"></label><label>Foundation depth (m) = <output id="o_dep"></output><input type="range" id="dep" min="0.6" max="2" step="0.1" value="1"></label></div><svg id="s_foot" viewBox="0 0 520 320" role="img" aria-label="Footing cross section"></svg><div class="out" id="r_foot"></div><p>Minimum width shown is 0.6 m for this drawing. Self weight and soil above are ignored.</p></div></section>
+<section id="bond" data-t="7 Brick bonds"><h2>Brick masonry bonds</h2><p>A <b>stretcher</b> shows its long face, a <b>header</b> its end face. A <b>bond</b> overlaps bricks so that vertical joints do not run continuously. The modular brick is 190 × 90 × 90 mm (200 × 100 × 100 with mortar).</p><div class="panel"><h3>Bond elevation</h3><div class="ctl"><label>Bond<select id="bt"><option value="e">English</option><option value="f">Flemish</option><option value="s">Stretcher</option><option value="h">Header</option></select></label><label>Courses = <output id="o_nc"></output><input type="range" id="nc" min="3" max="12" step="1" value="8"></label></div><svg id="s_bond" viewBox="0 0 520 300" role="img" aria-label="Brick bond elevation"></svg><p id="bondmsg"></p></div><div class="tip"><b>Exam tip.</b> A queen closer (half width brick) is placed next to the quoin header to create the lap.</div></section>
+<section id="doors" data-t="8 Doors and windows"><h2>Doors and windows</h2><p>The frame is fixed in the wall; the shutter swings or slides in it. Show doors in plan with their swing, and in elevation with the panel arrangement.</p><div class="panel"><h3>Elevation and plan</h3><div class="ctl"><label>Type<select id="ot"><option value="panel">Panelled door</option><option value="flush">Flush door</option><option value="case">Casement window</option><option value="slide">Sliding window</option></select></label><label>Width (mm) = <output id="o_ow"></output><input type="range" id="ow" min="600" max="2000" step="100" value="1000"></label><label>Height (mm) = <output id="o_oh"></output><input type="range" id="oh" min="900" max="2400" step="100" value="2100"></label></div><svg id="s_door" viewBox="0 0 520 345" role="img" aria-label="Door or window elevation and plan"></svg><div class="out" id="r_door"></div></div><div class="panel"><h3>Window area check</h3><div class="ctl"><label>Floor area (m²)<input type="number" id="fa" value="12" step="any"></label><label>Window area (m²)<input type="number" id="wa" value="1.8" step="any"></label></div><div class="out" id="r_vent"></div><p>A common guide is window area of at least one tenth of floor area in hot dry regions and one sixth in warm humid regions.</p></div></section>
+<section id="stair" data-t="9 Staircase"><h2>Staircase design</h2><p>The <b>rise</b> is the vertical step, the <b>tread</b> the horizontal part, and a <b>flight</b> is an unbroken series of steps between landings.</p><div class="f">Number of risers = floor height / rise
+Treads in a flight = risers − 1
+Comfort check: 2R + T ≈ 550 to 700 mm
+Residential: R ≤ 190 mm, T ≥ 250 mm, at most 12 risers per flight</div><div class="panel"><h3>Dog-legged stair</h3><div class="ctl"><label>Floor height (mm) = <output id="o_fh"></output><input type="range" id="fh" min="2700" max="3900" step="50" value="3000"></label><label>Preferred rise (mm) = <output id="o_rr"></output><input type="range" id="rr" min="130" max="200" step="5" value="160"></label><label>Tread (mm) = <output id="o_tt"></output><input type="range" id="tt" min="220" max="320" step="10" value="270"></label><label>Flight width (mm) = <output id="o_sw"></output><input type="range" id="sw" min="800" max="1500" step="50" value="1000"></label></div><svg id="s_stair" viewBox="0 0 520 300" role="img" aria-label="Stair section"></svg><svg id="s_splan" viewBox="0 0 520 220" role="img" aria-label="Stair plan"></svg><div class="out" id="r_stair"></div></div></section>
+<section id="roof" data-t="10 Roofs"><h2>Pitched roofs and trusses</h2><p>A truss is a triangulated frame. A <b>king post</b> truss has one central vertical and suits spans of about 5 to 8 m. A <b>queen post</b> truss has two verticals and suits about 8 to 12 m.</p><div class="panel"><h3>Truss drawing</h3><div class="ctl"><label>Span (m) = <output id="o_span"></output><input type="range" id="span" min="4" max="12" step="0.5" value="7"></label><label>Pitch (°) = <output id="o_pitch"></output><input type="range" id="pitch" min="15" max="45" step="1" value="30"></label></div><svg id="s_roof" viewBox="0 0 520 305" role="img" aria-label="Roof truss"></svg><div class="out" id="r_roof"></div></div></section>
+<section id="services" data-t="11 Services"><h2>Water supply, drainage and electrical layout</h2><p>A services drawing is laid over the plan. Mark supply and waste lines differently, show inspection chambers at changes of direction, and give every drain a fall.</p><div class="f">Drain fall = length / gradient denominator
+Example: 12 m at 1 in 60 = 200 mm</div><div class="panel"><h3>Drain invert levels</h3><div class="ctl"><label>Drain length (m) = <output id="o_dl"></output><input type="range" id="dl" min="3" max="40" step="1" value="12"></label><label>Gradient, 1 in = <output id="o_dg"></output><input type="range" id="dg" min="20" max="150" step="5" value="60"></label><label>Starting invert level (m)<input type="number" id="il" value="99.5" step="any"></label></div><svg id="s_drain" viewBox="0 0 520 220" role="img" aria-label="Drain long section"></svg><div class="out" id="r_drain"></div></div><div class="tip"><b>Exam tip.</b> Too flat a drain silts up; too steep a drain lets water run ahead and leave solids behind.</div></section>
+<section id="quiz" data-t="Quiz"><h2>Check yourself</h2><p id="score"></p><div id="qs"></div></section>
+</main>
+<footer><div class="wrap">© 2026 Er. Bhola Sankar Soren. All rights reserved.<br>Soren Construction World Pvt. Ltd. No part of these notes may be reproduced or redistributed without the author's permission.</div></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id),f=(x,n=2)=>x.toFixed(n),V=id=>+$(id).value,PI=Math.PI;
+const C='var(--green)',R='var(--red)',G='var(--blue)',K='var(--ink)',M='var(--mute)',S='var(--soft)';
+const ln=(a,b,c,d,col=K,w=1.5,ex='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" ${ex}/>`;
+const tx=(x,y,s,a='middle',col='')=>`<text x="${x}" y="${y}" text-anchor="${a}"${col?` style="fill:${col}"`:''}>${s}</text>`;
+const dot=(x,y,col=R,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+const circ=(x,y,r,col=K,fill='none',w=2)=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${fill}" stroke="${col}" stroke-width="${w}"/>`;
+const rect=(x,y,w,h,fill,ex='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${fill}" ${ex}/>`;
+const pd=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+const path=(p,col,w=2.5,fill='none')=>`<path d="${pd(p)}" fill="${fill}" stroke="${col}" stroke-width="${w}"/>`;
+const out=(id,a)=>$(id).innerHTML=a.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
+const bind=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn()};
+const show_=(ids,unit={})=>ids.forEach(i=>$('o_'+i).textContent=$(i).value+(unit[i]||''));
+const bad=(id,r,msg)=>{$(id).innerHTML=tx(260,100,msg);$(r).innerHTML=''};
+const P='var(--panel)',rad=PI/180;
+const poly=(p,fill,col=K,w=1.5,ex='')=>`<polygon points="${p.map(q=>q.join(',')).join(' ')}" fill="${fill}" stroke="${col}" stroke-width="${w}" ${ex}/>`;
+const box=(x,y,w,h,fill='none',col=K,sw=1.5)=>rect(x,y,w,h,fill,`stroke="${col}" stroke-width="${sw}"`);
+function dim(x1,y1,x2,y2,label){const v=Math.abs(x2-x1)<1;const t=(x,y)=>ln(x-4,y+4,x+4,y-4,R,1.5);return ln(x1,y1,x2,y2,R,1)+t(x1,y1)+t(x2,y2)+(v?`<text transform="translate(${x1-5} ${(y1+y2)/2}) rotate(-90)" text-anchor="middle">${label}</text>`:tx((x1+x2)/2,y1-5,label))}
+const hatch=`<defs><pattern id="hb" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--red)" stroke-width="2"/></pattern><pattern id="hc" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="var(--ink)"/><path d="M7 11l3-5 2 5z" fill="none" stroke="var(--ink)"/></pattern></defs>`;
+
+document.body.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" style="position:absolute;width:0;height:0">'+hatch+'</svg>');
+bind(['sheet'],()=>{const n=+$('sheet').value,S=[[841,1189],[594,841],[420,594],[297,420],[210,297]],k=.23;let s='';S.forEach(([w,h],i)=>{s+=box(20,285-h*k,w*k,h*k,i===n?'var(--soft)':'none',i===n?C:M,i===n?3:1)+tx(20+w*k-4,285-h*k+14,'A'+i,'end')});$('s_sheet').innerHTML=s;const[w,h]=S[n];out('r_sheet',[['Size',w+' × '+h+' mm'],['Area',f(w*h/1e6,3)+' m²']])});
+bind(['act','scl'],()=>{const a=V('act'),s=V('scl');out('r_scale',[['Length on drawing',a>0?f(a*1000/s,1)+' mm':'enter a length'],['1 mm on paper',f(s/1000,3)+' m on site']])});
+$('s_lines').innerHTML=[['Visible outline, thick continuous',3,''],['Dimension and hatching, thin continuous',1,''],['Hidden edge, dashed',1.5,'10 5'],['Centre line, long and short chain',1,'24 5 4 5'],['Cutting plane, chain with heavy ends',1,'24 5 4 5'],['Break line, zig-zag',1,'']].map(([n,w,d],i)=>{const y=28+i*38;return tx(20,y-9,n,'start')+(i===5?`<path d="M20 ${y}H200l8-10 14 20 8-10H500" fill="none" stroke="${K}"/>`:ln(20,y,500,y,i===3?R:K,w,d?`stroke-dasharray="${d}"`:'')+(i===4?ln(20,y,50,y,K,5)+ln(470,y,500,y,K,5):''))}).join('');
+{const cell=(i,n,inner)=>{const x=15+(i%4)*127,y=10+Math.floor(i/4)*95;return box(x,y,110,60)+inner(x,y)+tx(x+55,y+76,n)};
+const lines=(x,y,n,f2)=>[...Array(n)].map((_,k)=>f2(x,y,k)).join('');
+$('s_mat').innerHTML=[['Brickwork',(x,y)=>rect(x,y,110,60,'url(#hb)')],['Concrete',(x,y)=>rect(x,y,110,60,'url(#hc)')],['Earth',(x,y)=>lines(x,y,5,(x,y,k)=>`<path d="M${x+8+k*17} ${y+20}l14 20m-7-22l14 20m-7-22l14 20" stroke="${K}" fill="none"/>`)],['Wood',(x,y)=>lines(x,y,5,(x,y,k)=>`<ellipse cx="${x+55}" cy="${y+30}" rx="${10+k*9}" ry="${5+k*5}" fill="none" stroke="${K}"/>`)],['Stone',(x,y)=>`<path d="M${x} ${y+22}L${x+40} ${y+16}L${x+70} ${y+32}L${x+110} ${y+24}M${x+40} ${y+16}V${y}M${x+70} ${y+32}L${x+60} ${y+60}" stroke="${K}" fill="none"/>`],['Glass',(x,y)=>lines(x,y,3,(x,y,k)=>ln(x+25+k*22,y+48,x+45+k*22,y+12))],['Steel',(x,y)=>lines(x,y,7,(x,y,k)=>ln(x+k*14,y+60,x+k*14+26,y)+ln(x+k*14+5,y+60,x+k*14+31,y))],['Sand filling',(x,y)=>lines(x,y,48,(x,y,k)=>circ(x+8+(k%12)*8.5,y+10+Math.floor(k/12)*13+(k%3)*3,.8,K,K,1))]].map(([n,d],i)=>cell(i,n,d)).join('');
+$('s_fix').innerHTML=[['Single door',(x,y)=>ln(x+30,y+50,x+30,y+10,K,3)+`<path d="M${x+30} ${y+10}A40 40 0 0 1 ${x+70} ${y+50}" fill="none" stroke="${K}"/>`+ln(x+5,y+50,x+30,y+50,K,6)+ln(x+70,y+50,x+105,y+50,K,6)],['Window',(x,y)=>box(x+20,y+22,70,16)+ln(x+20,y+30,x+90,y+30)+ln(x+2,y+30,x+20,y+30,K,16)+ln(x+90,y+30,x+108,y+30,K,16)],['Water closet',(x,y)=>box(x+38,y+6,34,14)+`<ellipse cx="${x+55}" cy="${y+37}" rx="15" ry="18" fill="none" stroke="${K}"/>`],['Wash basin',(x,y)=>box(x+28,y+10,54,40)+`<ellipse cx="${x+55}" cy="${y+33}" rx="20" ry="13" fill="none" stroke="${K}"/>`+circ(x+55,y+16,2)],['Light point',(x,y)=>circ(x+55,y+30,14)+ln(x+45,y+20,x+65,y+40)+ln(x+65,y+20,x+45,y+40)],['Ceiling fan',(x,y)=>circ(x+55,y+30,5)+[0,120,240].map(a=>ln(x+55,y+30,x+55+26*Math.cos(a*rad),y+30+26*Math.sin(a*rad),K,5)).join('')],['Switch',(x,y)=>circ(x+45,y+38,6,K,K)+ln(x+45,y+38,x+70,y+16)+ln(x+70,y+16,x+78,y+22)],['North point',(x,y)=>circ(x+55,y+32,22)+poly([[x+55,y+10],[x+62,y+42],[x+55,y+35],[x+48,y+42]],K)+tx(x+85,y+16,'N')]].map(([n,d],i)=>cell(i,n,d)).join('')}
+
+bind(['rot','hr'],()=>{const rot=V('rot'),h=V('hr');show_(['rot','hr'],{rot:'°',hr:':00'});const az=90+(h-6)*15,cx=260,cy=160,pt=(a,r)=>[cx+r*Math.sin(a*rad),cy-r*Math.cos(a*rad)],sun=pt(az,130);
+const faces=[['front',180],['right',90],['rear',0],['left',270]].map(([n,a])=>[n,(a+rot)%360]),lit=faces.filter(([,a])=>Math.cos((az-a)*rad)>.2).map(x=>x[0]);
+let s=circ(cx,cy,130,'var(--line)','none',2)+[['N',0],['E',90],['S',180],['W',270]].map(([n,a])=>{const p=pt(a,148);return tx(p[0],p[1]+4,n)}).join('');
+s+=`<g transform="rotate(${rot} ${cx} ${cy})">`+box(cx-75,cy-45,150,90,'var(--soft)',K,2)+rect(cx-15,cy+40,30,10,K)+`</g>`;
+faces.forEach(([n,a])=>{const p=pt(a,n==='front'||n==='rear'?62:92);s+=tx(p[0],p[1]+4,n,'middle',lit.includes(n)?R:'')});
+s+=ln(sun[0],sun[1],cx+(sun[0]-cx)*.72,cy+(sun[1]-cy)*.72,'#e8a200',3)+circ(sun[0],sun[1],13,'#e8a200','#f5b800');$('s_sun').innerHTML=s;
+$('sunmsg').innerHTML=`Sunlit faces now: <b>${lit.join(' and ')||'none'}</b>. Simplified sun path: east at 6, south at noon, west at 18. The real path shifts with season and latitude.`});
+
+bind(['pw','pd','sf','sr','ss','nf','far'],()=>{const w=V('pw'),d=V('pd'),a=V('sf'),b=V('sr'),c=V('ss'),n=V('nf'),F=V('far');show_(['pw','pd','sf','sr','ss','nf'],{pw:' m',pd:' m',sf:' m',sr:' m',ss:' m'});
+const bw=w-2*c,bd=d-a-b,k=Math.min(360/w,250/d),x=260-w*k/2,y=30;let s=box(x,y,w*k,d*k,'none',K,2)+rect(x-20,y+d*k+6,w*k+40,18,'var(--line)')+tx(260,y+d*k+19,'road');
+if(bw>0&&bd>0)s+=box(x+c*k,y+b*k,bw*k,bd*k,'var(--soft)',C,2)+tx(260,y+(b+bd/2)*k+4,f(bw,1)+' × '+f(bd,1)+' m');s+=dim(x,y-8,x+w*k,y-8,w+' m')+dim(x-10,y,x-10,y+d*k,d+' m');$('s_plot').innerHTML=s;
+const A=Math.max(0,bw)*Math.max(0,bd),far=A*n/(w*d);out('r_plot',[['Plot area',f(w*d,1)+' m²'],['Plinth area',f(A,1)+' m²'],['Ground coverage',f(A/(w*d)*100,1)+'%'],['Total floor area',f(A*n,1)+' m²'],['FAR used',f(far)],['Check',A===0?'Setbacks leave no space':!(F>0)?'Enter the permitted FAR':far<=F+1e-9?'Within permitted FAR':'Exceeds permitted FAR']])});
+
+bind(['hl','hw','wt','sp','ht','pl','dw','ww'],()=>{const L=V('hl'),B=V('hw'),t=V('wt')/1000,sp=V('sp')/100,H=V('ht'),pl=V('pl')/1000,dw=V('dw'),ww=V('ww');show_(['hl','hw','wt','sp','ht','pl','dw','ww'],{hl:' m',hw:' m',wt:' mm',sp:'%',ht:' m',pl:' mm',dw:' m',ww:' m'});
+const px=L*sp,r1=px-t/2-t,r2=L-t-(px+t/2),iw=B-2*t,c1=t+r1/2,c2=px+t/2+r2/2,w1=Math.min(ww,r1-.3),w2=Math.min(ww,r2-.3),door=Math.min(dw,r1-.3),sill=.9,lin=2.1,slab=.125,par=.9;
+const ok=(a,wd)=>a>=9.5&&Math.min(wd,iw)>=2.4?'meets minimum':'below habitable room minimum';
+out('r_house',[['Room 1 inside',f(r1)+' × '+f(iw)+' m = '+f(r1*iw,1)+' m²'],['Room 1',ok(r1*iw,r1)],['Room 2 inside',f(r2)+' × '+f(iw)+' m = '+f(r2*iw,1)+' m²'],['Room 2',ok(r2*iw,r2)],['Plinth area',f(L*B,1)+' m²'],['Carpet area of rooms',f((r1+r2)*iw,1)+' m²']]);
+// plan
+let k=Math.min(430/L,260/B),x=50,y=50;const X=v=>x+v*k,Y=v=>y+v*k,hole=(cx,cy,wd,th,win)=>{let s=rect(X(cx-wd/2),Y(cy),wd*k,th*k,P);if(win)s+=box(X(cx-wd/2),Y(cy),wd*k,th*k,'none',K,1)+ln(X(cx-wd/2),Y(cy+th/2),X(cx+wd/2),Y(cy+th/2),K,1);return s};
+let s=rect(X(0),Y(0),L*k,B*k,K)+rect(X(t),Y(t),r1*k,iw*k,P)+rect(X(px+t/2),Y(t),r2*k,iw*k,P);
+s+=hole(c1,0,w1,t,true)+hole(c2,0,w2,t,true)+hole(c2,B-t,w2,t,true)+hole(c1,B-t,door,t,false);
+const dx=c1-door/2;s+=ln(X(dx),Y(B-t),X(dx),Y(B-t-door),C,2.5)+`<path d="M${X(dx)} ${Y(B-t-door)}A${door*k} ${door*k} 0 0 1 ${X(dx+door)} ${Y(B-t)}" fill="none" stroke="${C}"/>`;
+const pd2=Math.min(.9,iw-.3),py=t+iw/2-pd2/2;s+=rect(X(px-t/2),Y(py),t*k,pd2*k,P)+ln(X(px+t/2),Y(py),X(px+t/2+pd2),Y(py),C,2.5)+`<path d="M${X(px+t/2+pd2)} ${Y(py)}A${pd2*k} ${pd2*k} 0 0 1 ${X(px+t/2)} ${Y(py+pd2)}" fill="none" stroke="${C}"/>`;
+s+=tx(X(c1),Y(t+iw*.3),'ROOM 1')+tx(X(c2),Y(t+iw*.3),'ROOM 2')+dim(X(0),Y(0)-16,X(L),Y(0)-16,f(L,2)+' m')+dim(X(0)-16,Y(0),X(0)-16,Y(B),f(B,2)+' m')+ln(X(c2),Y(0)-12,X(c2),Y(B)+22,R,1,'stroke-dasharray="14 4 3 4"')+tx(X(c2),Y(B)+38,'A','middle',R)+tx(X(c2)+14,Y(0)-2,'A','start',R)+tx(X(c1),Y(B)+38,'front');
+$('s_plan').innerHTML=s;
+// elevation
+const tot=pl+H+slab+par;k=Math.min(440/L,270/tot);const gy=320,ex=260-L*k/2,EX=v=>ex+v*k,EY=v=>gy-v*k,open=(cx,z0,wd,h,d)=>box(EX(cx-wd/2),EY(z0+h),wd*k,h*k,P)+(d?box(EX(cx-wd/2)+4,EY(z0+h)+4,wd*k-8,h*k*.4,'none',K,1)+box(EX(cx-wd/2)+4,EY(z0+h*.5),wd*k-8,h*k*.45,'none',K,1)+circ(EX(cx+wd/2)-9,EY(z0+1),2,K,K):ln(EX(cx),EY(z0+h),EX(cx),EY(z0),K,1))+rect(EX(cx-wd/2)-6,EY(z0+h)-6,wd*k+12,6,K);
+s=ln(10,gy,510,gy,K,3)+box(EX(0),EY(pl),L*k,pl*k,'var(--line)')+box(EX(0),EY(pl+H),L*k,H*k,'var(--soft)')+box(EX(0)-6,EY(pl+H+slab),L*k+12,slab*k,'var(--line)')+box(EX(0),EY(tot),L*k,par*k,'var(--soft)');
+s+=open(c1,pl,door,lin,true)+open(c2,pl+sill,w2,lin-sill,false)+dim(ex-18,EY(0),ex-18,EY(tot),f(tot,2)+' m');$('s_elev').innerHTML=s;
+// section
+const fd=.9,all=fd+tot;k=Math.min(380/B,300/all);const sy=330-fd*k,sx=260-B*k/2,SX=v=>sx+v*k,SY=v=>sy-v*k,wall=u=>{const c=u+t/2;return rect(SX(c-.4),SY(-fd+.2),.8*k,.2*k,'url(#hc)',`stroke="${K}"`)+rect(SX(c-.25),SY(-fd+.45),.5*k,.25*k,'url(#hb)',`stroke="${K}"`)+rect(SX(u),SY(pl),t*k,(pl+fd-.45)*k,'url(#hb)',`stroke="${K}"`)+rect(SX(u),SY(pl+sill),t*k,sill*k,'url(#hb)',`stroke="${K}"`)+box(SX(u),SY(pl+lin),t*k,(lin-sill)*k,'none',K,1)+ln(SX(u+t/2),SY(pl+lin),SX(u+t/2),SY(pl+sill),K,1)+rect(SX(u),SY(pl+lin+.15),t*k,.15*k,'url(#hc)',`stroke="${K}"`)+rect(SX(u),SY(pl+H),t*k,(H-lin-.15)*k,'url(#hb)',`stroke="${K}"`)+rect(SX(u),SY(tot),t*k,par*k,'url(#hb)',`stroke="${K}"`)};
+s=ln(10,sy,SX(0),sy,K,2)+ln(SX(B),sy,510,sy,K,2)+wall(0)+wall(B-t)+rect(SX(t),SY(pl),iw*k,.1*k,'url(#hc)',`stroke="${K}"`)+box(SX(t),SY(pl-.1),iw*k,(pl-.1)*k,'var(--soft)',M,1)+rect(SX(0),SY(pl+H+slab),B*k,slab*k,'url(#hc)',`stroke="${K}"`);
+s+=dim(SX(t)+24,SY(pl),SX(t)+24,SY(pl+H),f(H,2)+' m')+dim(SX(t),SY(pl+H*.5),SX(B-t),SY(pl+H*.5),f(iw,2)+' m')+tx(SX(B/2),SY(pl)-5,'floor')+tx(505,sy-5,'G.L.','end')+tx(SX(B/2),SY(pl+H+slab)-5,'RCC slab');$('s_sec').innerHTML=s;
+// isometric
+const zt=pl+H+slab,c30=Math.cos(30*rad),iso=(u,v,z)=>[(u-v)*c30,(u+v)*.5-z];const cs=[];[0,L].forEach(u=>[0,B].forEach(v=>[0,zt].forEach(z=>cs.push(iso(u,v,z)))));
+const mnx=Math.min(...cs.map(q=>q[0])),mxx=Math.max(...cs.map(q=>q[0])),mny=Math.min(...cs.map(q=>q[1])),mxy=Math.max(...cs.map(q=>q[1])),ki=Math.min(440/(mxx-mnx),290/(mxy-mny)),I=(u,v,z)=>{const q=iso(u,v,z);return[260+(q[0]-(mnx+mxx)/2)*ki,180+(q[1]-(mny+mxy)/2)*ki]};
+const front=(cx,z0,wd,h)=>poly([I(cx-wd/2,B,z0),I(cx+wd/2,B,z0),I(cx+wd/2,B,z0+h),I(cx-wd/2,B,z0+h)],P);
+$('s_iso').innerHTML=poly([I(0,B,0),I(L,B,0),I(L,B,zt),I(0,B,zt)],'var(--soft)',K,2)+poly([I(L,0,0),I(L,B,0),I(L,B,zt),I(L,0,zt)],'var(--line)',K,2)+poly([I(0,0,zt),I(L,0,zt),I(L,B,zt),I(0,B,zt)],P,K,2)+front(c1,pl,door,lin)+front(c2,pl+sill,w2,lin-sill)+poly([I(0,B,pl),I(L,B,pl),I(L,0,pl)],'none',M,1)});
+
+bind(['load','sbc','dep'],()=>{const W=V('load'),q=V('sbc'),D=V('dep');show_(['load','sbc','dep'],{load:' kN/m',sbc:' kN/m²',dep:' m'});
+const Br=W/q,B=Math.max(.6,Math.ceil(Br*20)/20),k=Math.min(180/(D+.6),330/Math.max(B,1)),gy=110,cx=250,by=gy+D*k,wt=.23*k,mid=B-.3,h1=Math.min(.3,D*.3);
+let s=ln(20,gy,500,gy,K,2)+rect(cx-B*k/2,by-.15*k,B*k,.15*k,'url(#hc)',`stroke="${K}"`)+rect(cx-Math.max(.35,mid)*k/2,by-(.15+h1)*k,Math.max(.35,mid)*k,h1*k,'url(#hb)',`stroke="${K}"`)+rect(cx-wt/2,gy-.45*k,wt,by-(.15+h1)*k-gy+.45*k,'url(#hb)',`stroke="${K}"`)+rect(cx-wt/2,gy-.5*k,wt,.05*k,K)+rect(cx-wt/2,gy-.5*k-60,wt,60,'url(#hb)',`stroke="${K}"`);
+s+=dim(cx-B*k/2,by+18,cx+B*k/2,by+18,f(B)+' m')+dim(cx+B*k/2+30,gy,cx+B*k/2+30,by,f(D,1)+' m')+tx(cx+wt/2+12,gy-.5*k+4,'DPC','start')+tx(30,gy-6,'ground level','start')+tx(cx-B*k/2-8,by-4,'PCC bed','end');$('s_foot').innerHTML=s;
+out('r_foot',[['Width required',f(Br)+' m'],['Width drawn',f(B)+' m'],['Soil pressure',f(W/B,0)+' kN/m²']])});
+
+bind(['bt','nc'],()=>{const ty=$('bt').value,n=V('nc');show_(['nc']);const L=ty==='f'?1700:1600,k=480/L,ch=Math.min(26,270/n);let s='';
+for(let c=0;c<n;c++){let seq=[],x=0;const even=c%2===0;
+if(ty==='s')seq=even?[]:[100];if(ty==='h')seq=even?[]:[50];
+if(ty==='e')seq=even?[]:[100,50];if(ty==='f')seq=even?[]:[100,50];
+let i=0;while(x<L){if(!even&&(ty==='e'||ty==='f')&&L-x===150)seq=[50,100];let w=seq.length?seq.shift():ty==='s'?200:ty==='h'?100:ty==='e'?(even?200:100):(i++%2===0?200:100);w=Math.min(w,L-x);const head=w<=100;s+=box(20+x*k,285-(c+1)*ch,w*k,ch,w===50?R:head?'var(--line)':'var(--soft)',K,1.2);x+=w}}
+$('s_bond').innerHTML=s;$('bondmsg').textContent={e:'English bond: alternate courses of stretchers and headers. Strong, common for load bearing walls.',f:'Flemish bond: headers and stretchers alternate in every course. Better looking, slightly weaker than English.',s:'Stretcher bond: all stretchers, half brick lap. Used for half brick walls.',h:'Header bond: all headers. Useful for curved walls and footings.'}[ty]+' Red marks a queen closer.'});
+
+bind(['ot','ow','oh'],()=>{const t=$('ot').value,w=V('ow'),h=V('oh');show_(['ow','oh'],{ow:' mm',oh:' mm'});const k=Math.min(200/h,300/w),W=w*k,H=h*k,x=260-W/2,y=20,fr=Math.max(5,60*k);
+let s=box(x,y,W,H,'var(--line)',K,2)+box(x+fr,y+fr,W-2*fr,H-fr*(t[0]==='c'||t[0]==='s'?2:1),'var(--soft)');const iw=W-2*fr,ih=H-2*fr;
+if(t==='panel'){const st=Math.max(8,100*k);[[0,.3],[.34,.14],[.52,.46]].forEach(([a,b])=>s+=box(x+fr+st,y+fr+ih*a+8,iw-2*st,ih*b-8,P));s+=circ(x+W-fr-8,y+H*.55,4,K,K)}
+if(t==='flush')s+=circ(x+W-fr-10,y+H*.55,4,K,K);
+if(t==='case'){s+=ln(260,y+fr,260,y+H-fr,K,3)+`<path d="M${x+fr} ${y+fr}L260 ${y+H/2}L${x+fr} ${y+H-fr}M${x+W-fr} ${y+fr}L260 ${y+H/2}L${x+W-fr} ${y+H-fr}" fill="none" stroke="${C}" stroke-dasharray="5 4"/>`}
+if(t==='slide')s+=box(x+fr,y+fr,iw*.54,ih,'none',K,2.5)+box(x+fr+iw*.46,y+fr,iw*.54,ih,'none',K,2.5)+arrowH(x+fr+iw*.15,y+H/2,x+fr+iw*.4)+arrowH(x+W-fr-iw*.15,y+H/2,x+W-fr-iw*.4);
+s+=dim(x,y+H+16,x+W,y+H+16,w+' mm')+dim(x-14,y,x-14,y+H,h+' mm');
+const py=306;s+=ln(x-70,py,x,py,K,14)+ln(x+W,py,x+W+70,py,K,14);
+if(t==='panel'||t==='flush')s+=ln(x,py,x,py-Math.min(60,W),C,3)+`<path d="M${x} ${py-Math.min(60,W)}Q${x+W*.8} ${py-55} ${x+W} ${py}" fill="none" stroke="${C}" stroke-dasharray="4"/>`;
+else s+=box(x,py-7,W,14,P)+ln(x,py-2,x+W*.55,py-2,C,2)+ln(x+W*.45,py+3,x+W,py+3,C,2);
+s+=tx(260,336,'plan');$('s_door').innerHTML=s;out('r_door',[['Opening',f(w/1000*h/1000)+' m²'],['Usual place',t[0]==='c'||t[0]==='s'?'Habitable rooms':w<=800?'Toilet or bath':w>=1200?'Main entrance, may need two shutters':'Rooms']])});
+function arrowH(x1,y,x2){const d=x2>x1?-8:8;return ln(x1,y,x2,y,R,2)+`<path d="M${x2} ${y}l${d} -5v10z" fill="${R}"/>`}
+bind(['fa','wa'],()=>{const F=V('fa'),W=V('wa');if(!(F>0&&W>=0))return $('r_vent').innerHTML='<div>Enter a floor area above zero</div>';out('r_vent',[['Window / floor',f(W/F*100,1)+'%'],['Hot dry (10%)',W/F>=.1-1e-9?'Meets':'Needs '+f(F/10-W)+' m² more'],['Warm humid (16.7%)',W/F>=1/6-1e-9?'Meets':'Needs '+f(F/6-W)+' m² more']])});
+
+bind(['fh','rr','tt','sw'],()=>{const H=V('fh'),pr=V('rr'),T=V('tt'),w=V('sw');show_(['fh','rr','tt','sw'],{fh:' mm',rr:' mm',tt:' mm',sw:' mm'});
+let n=Math.ceil(H/pr);if(n%2)n++;const Ri=H/n,half=n/2,tr=half-1,going=tr*T,c=2*Ri+T;
+const k=Math.min(360/(going+w),250/H),x0=60,gy=280,run=going*k,land=w*k,rh=Ri*k,tw=T*k;
+let p=`M${x0} ${gy}`;for(let i=0;i<half;i++){p+=`v${-rh}`;if(i<half-1)p+=`h${tw}`}p+=`h${land}`;
+let p2=`M${x0+run} ${gy-half*rh}`;for(let i=0;i<half;i++){p2+=`v${-rh}`;if(i<half-1)p2+=`h${-tw}`}p2+=`h-40`;
+$('s_stair').innerHTML=ln(20,gy,500,gy,K,3)+`<path d="${p}" fill="none" stroke="${K}" stroke-width="2.5"/><path d="${p2}" fill="none" stroke="${C}" stroke-width="2.5" stroke-dasharray="6 3"/>`+dim(34,gy,34,gy-H*k,H+' mm')+tx(x0+run+land/2,gy-half*rh+18,'landing')+tx(x0+run/2,gy+16,'going '+f(going/1000,2)+' m');
+const pk=Math.min(400/(going+w),150/(2*w+100)),px=60,py=20,G=going*pk,Wd=w*pk,gap=100*pk;let s=box(px+G,py,Wd,2*Wd+gap,'var(--soft)');
+for(let j=0;j<2;j++){const y=py+j*(Wd+gap);s+=box(px,y,G,Wd);for(let i=1;i<tr;i++)s+=ln(px+i*T*pk,y,px+i*T*pk,y+Wd,K,1)}
+s+=ln(px,py+Wd*1.5+gap,px+G,py+Wd*1.5+gap,R,1.5)+tx(px-6,py+Wd*1.5+gap+4,'UP','end',R)+tx(px+G+Wd/2,py+Wd+gap/2+4,'landing')+dim(px,py+2*Wd+gap+18,px+G+Wd,py+2*Wd+gap+18,f((going+w)/1000,2)+' m');$('s_splan').innerHTML=s;
+const issues=[Ri>190&&'rise above 190 mm',T<250&&'tread below 250 mm',half>12&&'more than 12 risers in a flight',(c<550||c>700)&&'2R + T outside 550 to 700'].filter(Boolean);
+out('r_stair',[['Risers',n+' ('+half+' per flight)'],['Actual rise',f(Ri,1)+' mm'],['2R + T',f(c,0)+' mm'],['Pitch',f(Math.atan(Ri/T)/rad,1)+'°'],['Flights with mid landing',f((going+w)/1000,2)+' × '+f((2*w+100)/1000,2)+' m'],['Check',issues.length?issues.join('; '):'Satisfies the listed limits']])});
+
+bind(['span','pitch'],()=>{const L=V('span'),a=V('pitch');show_(['span','pitch'],{span:' m',pitch:'°'});const rise=L/2*Math.tan(a*rad),king=L<=8,k=Math.min(440/L,200/rise),x0=260-L*k/2,y0=230,A=[x0,y0],B=[x0+L*k,y0],T=[260,y0-rise*k];
+const m=(p,q,u,col=K,w=6)=>ln(p[0],p[1],p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,col,w),at=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
+let s=m(A,B,1)+m(A,T,1)+m(B,T,1)+rect(x0-14,y0+3,28,40,'var(--line)')+rect(x0+L*k-14,y0+3,28,40,'var(--line)');
+if(king){const mid=[260,y0];s+=ln(...T,...mid,R,6)+ln(...mid,...at(A,T,.5),C,5)+ln(...mid,...at(B,T,.5),C,5)+tx(266,(T[1]+y0)/2,'king post','start')}
+else{const p=at(A,T,2/3),q=at(B,T,2/3),pb=[p[0],y0],qb=[q[0],y0];s+=ln(...p,...pb,R,6)+ln(...q,...qb,R,6)+ln(...p,...q,K,5)+ln(...pb,...at(A,T,1/3),C,5)+ln(...qb,...at(B,T,1/3),C,5)+tx(p[0]+6,(p[1]+y0)/2,'queen post','start')+tx(260,p[1]+18,'straining beam')}
+s+=tx(260,y0+18,'tie beam')+tx(x0+L*k*.2,y0-rise*k*.55,'principal rafter','end')+dim(x0,y0+52,x0+L*k,y0+52,L+' m');$('s_roof').innerHTML=s;
+out('r_roof',[['Truss type',king?'King post':'Queen post'],['Rise',f(rise)+' m'],['Rafter length (to centre)',f(L/2/Math.cos(a*rad))+' m'],['Sloping area per m run',f(L/Math.cos(a*rad))+' m²']])});
+
+bind(['dl','dg','il'],()=>{const L=V('dl'),G=V('dg'),I=V('il');show_(['dl','dg'],{dl:' m'});const fall=L/G,y2=90+Math.min(90,fall*120);
+$('s_drain').innerHTML=ln(20,40,500,40,K,2)+box(40,40,40,70,'var(--soft)')+box(440,40,40,y2-20,'var(--soft)')+ln(80,90,440,y2,C,8)+arrowH(220,(90+y2)/2-22,300)+tx(260,(90+y2)/2-32,'1 in '+G)+tx(60,30,'IC 1')+tx(460,30,'IC 2')+dim(80,208,440,208,L+' m');
+out('r_drain',[['Fall',f(fall*1000,0)+' mm'],['End invert level',f(I-fall,3)+' m']])});
+
+const Q=[['A section drawing is obtained by cutting the building',['Horizontally','Vertically','Not at all'],1,'A horizontal cut gives the plan.'],
+['On a 1:50 drawing, a 4 m wall measures',['40 mm','80 mm','200 mm'],1,'4000 / 50 = 80 mm.'],
+['FAR is total floor area divided by',['Plinth area','Plot area','Carpet area'],1,'It limits bulk on the plot.'],
+['A bond with alternate courses of headers and stretchers is',['English','Flemish','Stretcher'],0,'Flemish alternates them within each course.'],
+['A queen closer is used to',['Finish plaster','Obtain lap in a bond','Cover the lintel'],1,'It shifts the joints.'],
+['Maximum rise for a residential stair is taken as',['150 mm','190 mm','250 mm'],1,'250 mm is the minimum tread.'],
+['A king post truss has',['One vertical at the centre','Two verticals','No tie beam'],0,'Two verticals make a queen post truss.'],
+['The DPC is placed to stop',['Termites only','Rising damp','Settlement'],1,'It sits at plinth level.']];
+let done=0,right=0;const score=()=>$('score').textContent=`Score: ${right} of ${done} answered (${Q.length} questions).`;score();
+Q.forEach(([q,o,a,why],n)=>{const d=document.createElement('div');d.className='panel q';d.innerHTML=`<b>Q${n+1}. ${q}</b>`+o.map(x=>`<button>${x}</button>`).join('')+'<p></p>';const bs=d.querySelectorAll('button');let used=false;
+bs.forEach((b,i)=>b.onclick=()=>{if(used)return;used=true;done++;if(i===a)right++;else b.classList.add('no');bs[a].classList.add('ok');d.querySelector('p').textContent=(i===a?'Correct. ':'Not quite. ')+why;score()});$('qs').appendChild(d)});
+
+const secs=[...document.querySelectorAll('section')];
+$('nav').innerHTML=secs.map(s=>`<a href="#${s.id}">${s.dataset.t}</a>`).join('');
+function show(){const id=secs.some(s=>'#'+s.id===location.hash)?location.hash.slice(1):'basics';secs.forEach(s=>s.classList.toggle('on',s.id===id));
+document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const n=$('nav');n.scrollLeft=a.offsetLeft-n.clientWidth/2}})}
+addEventListener('hashchange',()=>{show();const n=document.querySelector('nav');if(n.getBoundingClientRect().top<=1)window.scrollTo(0,n.offsetTop)});show();
+})();
+</script>
+
+</body></html>
